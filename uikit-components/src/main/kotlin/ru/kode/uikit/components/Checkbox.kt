@@ -16,6 +16,17 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import ru.kode.uikit.components.configuration.LocalUikitConfiguration
 
+/**
+ * A checkbox letting the user toggle a single option on or off.
+ *
+ * @param checked whether this checkbox is checked.
+ * @param modifier the [Modifier] to be applied to this checkbox.
+ * @param enabled controls the enabled state. When `false`, this checkbox does not respond to input
+ * and is drawn with its disabled colors.
+ * @param error when `true`, this checkbox is drawn with its error colors.
+ * @param onClick called when this checkbox is clicked.
+ * @param configuration transforms the [CheckboxConfiguration] taken from [LocalUikitConfiguration].
+ */
 @Composable
 fun Checkbox(
   checked: Boolean,
@@ -70,6 +81,9 @@ fun Checkbox(
   )
 }
 
+/**
+ * The size, shape and colors of a [Checkbox] in each of its states.
+ */
 @Immutable
 data class CheckboxConfiguration(
   val size: Dp,

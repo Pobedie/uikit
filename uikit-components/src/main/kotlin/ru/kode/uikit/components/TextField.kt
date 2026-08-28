@@ -32,6 +32,32 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ru.kode.uikit.components.configuration.LocalUikitConfiguration
 
+/**
+ * A single line text field with optional header, footer, placeholder and icon slots.
+ *
+ * @param value the [TextFieldValue] to be shown.
+ * @param onValueChange called when the user edits the text, with the updated [TextFieldValue].
+ * @param modifier the [Modifier] to be applied to this text field.
+ * @param header optional content shown above the field, typically a label.
+ * @param footer optional content shown below the field, typically a helper or error message.
+ * @param placeholder optional content shown inside the field while [value] is empty.
+ * @param leadingIcon optional content shown at the start of the field.
+ * @param trailingIcon optional content shown at the end of the field.
+ * @param enabled controls the enabled state. When `false`, this field does not respond to input and
+ * is drawn with its disabled colors.
+ * @param readOnly when `true`, the text can be focused and copied but not edited.
+ * @param isError when `true`, this field is drawn with its error colors.
+ * @param singleLine when `true`, the text is constrained to one horizontally scrolling line.
+ * @param maxLines the maximum height of this field in lines.
+ * @param minLines the minimum height of this field in lines.
+ * @param contentPadding the padding between the field's border and its text.
+ * @param contentHeight the minimum height of the field.
+ * @param interactionSource the [MutableInteractionSource] used to observe this field's focus.
+ * @param visualTransformation transforms the text before it is drawn, e.g. for password fields.
+ * @param keyboardOptions the software keyboard configuration, such as its type and IME action.
+ * @param keyboardActions the actions run in response to the software keyboard's IME action.
+ * @param configuration transforms the [TextFieldConfiguration] taken from [LocalUikitConfiguration].
+ */
 @Composable
 fun TextField(
   value: TextFieldValue,
@@ -234,6 +260,9 @@ private fun TextFieldDecoration(
   }
 }
 
+/**
+ * The text style, shape, border and colors of a [TextField] in each of its states.
+ */
 @Immutable
 data class TextFieldConfiguration(
   val textFieldStyle: TextStyle,

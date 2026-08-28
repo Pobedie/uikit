@@ -31,6 +31,21 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 
+/**
+ * A button that lays out its [content] inside a clickable, [colors]-tinted container.
+ *
+ * The content is called with a [ButtonScope] receiver, so the slots declared in the `Button` object
+ * (`Text`, `Icon`, `TextWithIcon` and `CircularLoader`) can be used without repeating the styling.
+ *
+ * @param configuration the sizes, shape and text style used by this button and its content.
+ * @param colors the container, text and icon colors used in the normal, loading and disabled states.
+ * @param onClick called when this button is clicked.
+ * @param modifier the [Modifier] to be applied to this button.
+ * @param enabled controls the enabled state. When `false`, this button does not respond to input and
+ * is drawn with its disabled colors.
+ * @param loading when `true`, the content cross-fades into a circular loader.
+ * @param content the content of this button.
+ */
 @Composable
 fun Button(
   configuration: ButtonConfiguration,
@@ -76,7 +91,15 @@ fun Button(
   }
 }
 
+/**
+ * The content slots shared by every [Button].
+ */
 object Button {
+  /**
+   * A text slot that cross-fades into a [CircularLoader] while the button is loading.
+   *
+   * @param text the text to display.
+   */
   @Composable
   fun ButtonScope.Text(
     text: String,
@@ -96,6 +119,12 @@ object Button {
     CircularLoader(Modifier.alpha(loadingTransition.loaderAlpha.value))
   }
 
+  /**
+   * An icon slot that cross-fades into a [CircularLoader] while the button is loading.
+   *
+   * @param painter the [Painter] to draw.
+   * @param contentDescription the text used by accessibility services to describe the icon.
+   */
   @Composable
   fun ButtonScope.Icon(
     painter: Painter,
@@ -116,6 +145,15 @@ object Button {
     CircularLoader(Modifier.alpha(loadingTransition.loaderAlpha.value))
   }
 
+  /**
+   * A slot showing [text] next to an icon, cross-fading into a [CircularLoader] while the button is
+   * loading.
+   *
+   * @param text the text to display.
+   * @param painter the [Painter] to draw.
+   * @param contentDescription the text used by accessibility services to describe the icon.
+   * @param iconPosition whether the icon is placed before or after the text.
+   */
   @Composable
   fun ButtonScope.TextWithIcon(
     text: String,
@@ -166,6 +204,11 @@ object Button {
     CircularLoader(Modifier.alpha(loadingTransition.loaderAlpha.value))
   }
 
+  /**
+   * The indeterminate progress indicator the other slots fade into while the button is loading.
+   *
+   * @param modifier the [Modifier] to be applied to this loader.
+   */
   @Composable
   fun ButtonScope.CircularLoader(modifier: Modifier = Modifier) {
     val color = remember(colors, enabled) {
@@ -178,6 +221,9 @@ object Button {
     )
   }
 
+  /**
+   * The side of the text an icon is placed on.
+   */
   enum class IconPosition {
     Leading, Trailing
   }
@@ -228,6 +274,9 @@ private data class LoadingTransition(
   val contentAlpha: State<Float>,
 )
 
+/**
+ * Receiver of the [Button] content slot, exposing the styling and state its slots need.
+ */
 @Immutable
 interface ButtonScope {
   val configuration: ButtonConfiguration
@@ -236,6 +285,9 @@ interface ButtonScope {
   val loading: Boolean
 }
 
+/**
+ * The sizes, shape and text style of a button.
+ */
 @Immutable
 interface ButtonConfiguration {
   val textStyle: TextStyle
@@ -246,6 +298,9 @@ interface ButtonConfiguration {
   val loaderStrokeWidth: Dp
 }
 
+/**
+ * The colors of a button in its normal, loading and disabled states.
+ */
 @Immutable
 interface ButtonColors {
   val backgroundColor: Color

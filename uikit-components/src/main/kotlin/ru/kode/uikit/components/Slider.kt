@@ -24,6 +24,22 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import ru.kode.uikit.components.configuration.LocalUikitConfiguration
 
+/**
+ * A slider with two thumbs, letting the user select a sub-range of [valueRange].
+ *
+ * @param value the currently selected range.
+ * @param onValueChange called when the user moves either thumb, with the updated range.
+ * @param modifier the [Modifier] to be applied to this slider.
+ * @param enabled controls the enabled state. When `false`, this slider does not respond to input and
+ * is drawn with its disabled colors.
+ * @param valueRange the range of values this slider can take.
+ * @param configuration transforms the [SliderConfiguration] taken from [LocalUikitConfiguration].
+ * @param startThumb the thumb drawn at the start of the selected range.
+ * @param endThumb the thumb drawn at the end of the selected range.
+ * @param track the track drawn behind the thumbs.
+ * @param steps the number of discrete values between the ends of [valueRange], or `0` for a
+ * continuous slider.
+ */
 @Composable
 fun RangeSlider(
   value: ClosedFloatingPointRange<Float>,
@@ -59,6 +75,22 @@ fun RangeSlider(
   )
 }
 
+/**
+ * A single thumb slider whose track is active from the thumb to the end, so that the selected value
+ * reads as a lower bound.
+ *
+ * @param value the currently selected value.
+ * @param onValueChange called when the user moves the thumb, with the updated value.
+ * @param modifier the [Modifier] to be applied to this slider.
+ * @param enabled controls the enabled state. When `false`, this slider does not respond to input and
+ * is drawn with its disabled colors.
+ * @param steps the number of discrete values between the ends of [valueRange], or `0` for a
+ * continuous slider.
+ * @param configuration transforms the [SliderConfiguration] taken from [LocalUikitConfiguration].
+ * @param thumb the thumb drawn at [value].
+ * @param track the track drawn behind the thumb.
+ * @param valueRange the range of values this slider can take.
+ */
 @Composable
 fun MinSlider(
   value: Float,
@@ -89,6 +121,22 @@ fun MinSlider(
   )
 }
 
+/**
+ * A single thumb slider whose track is active from the start to the thumb, so that the selected
+ * value reads as an upper bound.
+ *
+ * @param value the currently selected value.
+ * @param onValueChange called when the user moves the thumb, with the updated value.
+ * @param modifier the [Modifier] to be applied to this slider.
+ * @param enabled controls the enabled state. When `false`, this slider does not respond to input and
+ * is drawn with its disabled colors.
+ * @param steps the number of discrete values between the ends of [valueRange], or `0` for a
+ * continuous slider.
+ * @param configuration transforms the [SliderConfiguration] taken from [LocalUikitConfiguration].
+ * @param thumb the thumb drawn at [value].
+ * @param track the track drawn behind the thumb.
+ * @param valueRange the range of values this slider can take.
+ */
 @Composable
 fun MaxSlider(
   value: Float,
@@ -119,7 +167,16 @@ fun MaxSlider(
   )
 }
 
+/**
+ * The thumb and track slots shared by [MinSlider], [MaxSlider] and [RangeSlider].
+ */
 object Slider {
+  /**
+   * The default slider thumb.
+   *
+   * @param configuration the sizes and colors to draw the thumb with.
+   * @param enabled whether the thumb is drawn with its enabled or disabled colors.
+   */
   @Composable
   fun Thumb(configuration: SliderConfiguration, enabled: Boolean = true) {
     val colors = remember(configuration) {
@@ -149,6 +206,14 @@ object Slider {
     )
   }
 
+  /**
+   * The default track of a single thumb slider, with the side given by [direction] drawn as active.
+   *
+   * @param configuration the sizes and colors to draw the track with.
+   * @param direction which side of the thumb is filled with the active track color.
+   * @param state the state of the slider this track belongs to.
+   * @param enabled whether the track is drawn with its enabled or disabled colors.
+   */
   @Composable
   fun Track(configuration: SliderConfiguration, direction: Direction, state: SliderState, enabled: Boolean = true) {
     val inactiveTrackColor = remember(configuration, direction) {
@@ -204,6 +269,13 @@ object Slider {
     )
   }
 
+  /**
+   * The default track of a [RangeSlider], with the selected range drawn as active.
+   *
+   * @param configuration the sizes and colors to draw the track with.
+   * @param state the state of the slider this track belongs to.
+   * @param enabled whether the track is drawn with its enabled or disabled colors.
+   */
   @Composable
   fun Track(configuration: SliderConfiguration, state: RangeSliderState, enabled: Boolean = true) {
     val colors = remember(configuration) {
@@ -230,12 +302,18 @@ object Slider {
     )
   }
 
+  /**
+   * Which side of a single thumb slider's track is drawn as active.
+   */
   enum class Direction {
     Min,
     Max
   }
 }
 
+/**
+ * The sizes, shapes and colors of a slider's thumb and track in each of its states.
+ */
 @Immutable
 data class SliderConfiguration(
   val thumbSize: DpSize,

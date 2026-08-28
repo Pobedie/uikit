@@ -24,11 +24,30 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import ru.kode.uikit.components.configuration.LocalUikitConfiguration
 
+/**
+ * Marks the [CellContainerScope] DSL, so that outer scopes are not implicitly available inside it.
+ */
 @DslMarker
 annotation class CellContainerDsl
 
+/**
+ * Receiver of the [CellContainer] content lambda, used to declare the cells it contains.
+ */
 @CellContainerDsl
 interface CellContainerScope {
+  /**
+   * Adds a [Cell] to the container.
+   *
+   * @param key a stable identity for this cell, defaulting to its position in the container.
+   * @param modifier the [Modifier] to be applied to the cell.
+   * @param onClick called when the cell is clicked. When `null`, the cell is not clickable.
+   * @param enabled controls the enabled state of the cell.
+   * @param leadingContent optional content shown before [content].
+   * @param trailingContent optional content shown after [content].
+   * @param chevronContent optional content shown at the very end, tinted with the chevron color.
+   * @param configuration transforms the [CellConfiguration] taken from [LocalUikitConfiguration].
+   * @param content the main content of the cell, laid out in a [Column].
+   */
   fun cell(
     key: Any? = null,
     modifier: Modifier = Modifier,
@@ -42,6 +61,14 @@ interface CellContainerScope {
   )
 }
 
+/**
+ * A column of [Cell]s separated by dividers and clipped to a common shape.
+ *
+ * @param modifier the [Modifier] to be applied to this container.
+ * @param configuration transforms the [CellContainerConfiguration] taken from
+ * [LocalUikitConfiguration].
+ * @param content declares the cells of this container via [CellContainerScope.cell].
+ */
 @Composable
 fun CellContainer(
   modifier: Modifier = Modifier,
@@ -68,6 +95,21 @@ fun CellContainer(
   }
 }
 
+/**
+ * A single list row, with optional leading, trailing and chevron slots around its [content].
+ *
+ * Use [CellContainer] to group several cells with dividers between them.
+ *
+ * @param modifier the [Modifier] to be applied to this cell.
+ * @param onClick called when this cell is clicked. When `null`, this cell is not clickable.
+ * @param enabled controls the enabled state. When `false`, this cell does not respond to input and
+ * is drawn with its disabled colors.
+ * @param leadingContent optional content shown before [content].
+ * @param trailingContent optional content shown after [content].
+ * @param chevronContent optional content shown at the very end, tinted with the chevron color.
+ * @param configuration transforms the [CellConfiguration] taken from [LocalUikitConfiguration].
+ * @param content the main content of this cell, laid out in a [Column].
+ */
 @Composable
 fun Cell(
   modifier: Modifier = Modifier,
@@ -139,6 +181,9 @@ private class CellContainerScopeImpl : CellContainerScope {
   }
 }
 
+/**
+ * The shape, colors and dividers of a [CellContainer].
+ */
 @Immutable
 data class CellContainerConfiguration(
   val shape: Shape,
@@ -147,12 +192,18 @@ data class CellContainerConfiguration(
   val dividerPadding: PaddingValues,
 )
 
+/**
+ * The background and divider colors of a [CellContainer].
+ */
 @Immutable
 interface CellContainerColors {
   val backgroundColor: Color
   val dividerColor: Color
 }
 
+/**
+ * The paddings, spacing and colors of a [Cell].
+ */
 @Immutable
 data class CellConfiguration(
   val contentPadding: PaddingValues,
@@ -160,6 +211,9 @@ data class CellConfiguration(
   val colors: CellColors,
 )
 
+/**
+ * The colors of a [Cell] in its normal and disabled states.
+ */
 @Immutable
 interface CellColors {
   val backgroundColor: Color

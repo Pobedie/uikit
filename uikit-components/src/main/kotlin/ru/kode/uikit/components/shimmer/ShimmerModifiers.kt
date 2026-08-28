@@ -10,6 +10,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import ru.kode.uikit.components.configuration.LocalUikitConfiguration
 
+/**
+ * Draws a shimmering placeholder over the content while [visible] is `true`, cross-fading between
+ * the placeholder and the content as it changes.
+ *
+ * @param visible whether the placeholder is shown.
+ * @param configuration transforms the [ShimmerConfiguration] taken from [LocalUikitConfiguration].
+ */
 fun Modifier.shimmer(
   visible: Boolean,
   configuration: (ShimmerConfiguration) -> ShimmerConfiguration = { it }
@@ -25,6 +32,9 @@ fun Modifier.shimmer(
   )
 }
 
+/**
+ * The shape and colors of a shimmer placeholder.
+ */
 @Immutable
 data class ShimmerConfiguration(
   val shape: Shape,

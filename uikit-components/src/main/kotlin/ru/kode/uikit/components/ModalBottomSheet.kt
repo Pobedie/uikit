@@ -23,6 +23,17 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import ru.kode.uikit.components.configuration.LocalUikitConfiguration
 
+/**
+ * A modal bottom sheet that slides up over the screen and is dismissed by a swipe down or a tap on
+ * the scrim.
+ *
+ * @param onDismissRequest called when the user dismisses the sheet.
+ * @param modifier the [Modifier] to be applied to this sheet.
+ * @param configuration transforms the [BottomSheetConfiguration] taken from
+ * [LocalUikitConfiguration].
+ * @param showHandle whether a drag handle is shown at the top of the sheet.
+ * @param sheetContent the content of the sheet.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ModalBottomSheet(
@@ -83,6 +94,9 @@ private fun BottomSheetHandle(
   }
 }
 
+/**
+ * The colors, size and drag handle of a [ModalBottomSheet].
+ */
 @Immutable
 data class BottomSheetConfiguration(
   val backgroundColor: Color,

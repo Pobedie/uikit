@@ -54,6 +54,20 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
+/**
+ * A read only, text field shaped date picker that opens a modal calendar when clicked.
+ *
+ * @param state the [DatePickerState] holding the selected date and the range it can be picked from.
+ * @param onDateConfirm called with the date the user picked in the modal calendar.
+ * @param modifier the [Modifier] to be applied to this picker.
+ * @param label optional text shown above the field.
+ * @param helper optional text shown below the field.
+ * @param enabled controls the enabled state. When `false`, the modal cannot be opened and the field
+ * is drawn with its disabled colors.
+ * @param error when `true`, the field is drawn with its error colors and an error icon.
+ * @param configuration transforms the [DatePickerConfiguration] taken from
+ * [LocalUikitConfiguration].
+ */
 @Composable
 fun TextFieldDatePicker(
   state: DatePickerState,
@@ -339,6 +353,13 @@ private fun ModalDatePicker(
   }
 }
 
+/**
+ * Creates and remembers a [DatePickerState].
+ *
+ * @param initialSelectedDate the date selected when the state is first created.
+ * @param yearRange the range of years the modal calendar can scroll through.
+ * @param selectableDates the dates the user is allowed to pick.
+ */
 @Composable
 fun rememberDatePickerState(
   initialSelectedDate: LocalDate = LocalDate.now(),
@@ -354,6 +375,9 @@ fun rememberDatePickerState(
   }
 }
 
+/**
+ * The selected date of a date picker, along with the range it can be picked from.
+ */
 @Stable
 data class DatePickerState(
   var selectedDate: LocalDate,
@@ -361,6 +385,9 @@ data class DatePickerState(
   val selectableDates: SelectableDates,
 )
 
+/**
+ * The configurations of the text field, inline and modal flavours of the date picker.
+ */
 @Immutable
 data class DatePickerConfiguration(
   val textField: TextFieldDatePickerConfiguration,
@@ -368,6 +395,9 @@ data class DatePickerConfiguration(
   val modal: ModalDatePickerConfiguration,
 )
 
+/**
+ * The icons, shape, text styles and colors of a [TextFieldDatePicker] in each of its states.
+ */
 @Immutable
 data class TextFieldDatePickerConfiguration(
   @DrawableRes val leadingIconRes: Int?,
@@ -400,6 +430,9 @@ data class TextFieldDatePickerConfiguration(
   val disabledTrailingIconColor: Color,
 )
 
+/**
+ * The icon, text style and colors of the inline date picker in each of its states.
+ */
 @Immutable
 data class InlineDatePickerConfiguration(
   @DrawableRes val iconRes: Int,
@@ -410,6 +443,9 @@ data class InlineDatePickerConfiguration(
   val disabledIconColor: Color,
 )
 
+/**
+ * The strings and colors of the modal calendar a date picker opens.
+ */
 @Immutable
 data class ModalDatePickerConfiguration(
   @StringRes val titleRes: Int,

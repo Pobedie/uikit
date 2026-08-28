@@ -19,6 +19,15 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import ru.kode.uikit.components.configuration.LocalUikitConfiguration
 
+/**
+ * A row of dots showing which of [pageCount] pages is currently visible.
+ *
+ * @param pageCount the total number of pages.
+ * @param currentPageIndex the index of the currently visible page.
+ * @param modifier the [Modifier] to be applied to this indicator.
+ * @param configuration transforms the [PageIndicatorConfiguration] taken from
+ * [LocalUikitConfiguration].
+ */
 @Composable
 fun PageIndicator(
   pageCount: Int,
@@ -54,6 +63,9 @@ fun PageIndicator(
   }
 }
 
+/**
+ * The sizes, spacing and colors of a [PageIndicator].
+ */
 @Immutable
 data class PageIndicatorConfiguration(
   val size: Dp,

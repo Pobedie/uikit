@@ -16,6 +16,9 @@ import ru.kode.uikit.components.TextFieldAreaConfiguration
 import ru.kode.uikit.components.TextFieldConfiguration
 import ru.kode.uikit.components.shimmer.ShimmerConfiguration
 
+/**
+ * The configurations of every uikit component, provided through [LocalUikitConfiguration].
+ */
 @Immutable
 data class UikitConfiguration(
   val checkbox: CheckboxConfiguration,
@@ -33,6 +36,10 @@ data class UikitConfiguration(
   val cellConfiguration: CellConfiguration
 )
 
+/**
+ * Provides the [UikitConfiguration] the uikit components style themselves with. It has no default:
+ * the app theme must provide it, otherwise reading it throws.
+ */
 val LocalUikitConfiguration = compositionLocalOf<UikitConfiguration> {
   error("no UikitConfiguration provided")
 }
